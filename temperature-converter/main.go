@@ -1,12 +1,16 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
 
 func main() {
-	// get user conversion choice
-	var userChoice int
+	// start scanner
+	scanner := bufio.NewScanner(os.Stdin)
 
-	// ask user for user input until a valid input
 	for {
 		// list supported conversions
 		fmt.Println("Supported scales")
@@ -15,41 +19,63 @@ func main() {
 		fmt.Println("3. Quit temperature converter")
 
 		fmt.Print("Which temperature scale do you want to convert to? ")
-		_, err := fmt.Scan(&userChoice)
+		// get user conversion choice
+		if !scanner.Scan() {
+			fmt.Println("Failed to read input. Exiting...")
+			return
+		}
+		input := scanner.Text()
 
-		// check if userChoice
+		// convert user choice input from string to integer
+		userChoice, err := strconv.ParseInt(input, 10, 8)
+
+		// check if userChoice is valid after conversion (it is an integer)
 		if err != nil {
-			fmt.Println("Invalid input. Valid options are 1 or 2")
+			fmt.Println("Invalid input. Valid options are 1, 2 and 3")
 			fmt.Println("===========================================")
 			continue
 		}
 
+		// check if userChoice is within the range 1 - 3
 		if userChoice <= 0 || userChoice > 3 {
 			fmt.Println("Input out of choices range. Valid choices are 1 or 2.")
 			fmt.Println("===========================================")
 			continue
 		}
 
+		// run converter if user choice is valid and with in range
 		switch userChoice {
 		case 1: // to celsius
 			fmt.Print("Enter a temperature in Celsius: ")
-			var c float64
-			_, err := fmt.Scan(&c)
+
+			if !scanner.Scan() {
+				fmt.Println("Failed to read input. Exiting...")
+				return
+			}
+			
+			t := scanner.Text()
+			c, err := strconv.ParseFloat(t, 64)
 
 			// check if input is a valid value before conversion
 			if err != nil {
 				fmt.Println("Invalid value. Input a number")
-				break
+				return
 			}
 
 			f := (9.0 / 5.0 * c) + 32
 			fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, f)
 			fmt.Println("===========================================")
-			
+
 		case 2: // to fahrenheit
 			fmt.Print("Enter a temperature in Fahrenheit: ")
-			var f float64
-			_, err := fmt.Scan(&f)
+
+			if !scanner.Scan() {
+				fmt.Println("Failed to read input. Exiting...")
+				return
+			}
+			
+			t := scanner.Text()
+			f, err := strconv.ParseFloat(t, 64)
 
 			// check if input is a valid value before conversion
 			if err != nil {
@@ -60,7 +86,7 @@ func main() {
 			c := 5.0 / 9.0 * (f - 32)
 			fmt.Printf("%.2f°F in Celsius: %.2f°C\n", f, c)
 			fmt.Println("===========================================")
-			
+
 		case 3: // exit converter
 			fmt.Println("Exiting temperature converter. Goodbye...")
 			return
