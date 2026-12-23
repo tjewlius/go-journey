@@ -30,38 +30,40 @@ func main() {
 			continue
 		}
 
-		break
-	}
+		switch userChoice {
+		case 1: // to celsius
+			fmt.Print("Enter a temperature in Celsius: ")
+			var c float64
+			_, err := fmt.Scan(&c)
 
-	switch userChoice {
-	case 1: // to celsius
-		fmt.Print("Enter a temperature in Celsius: ")
-		var c float64
-		_, err := fmt.Scan(&c)
+			// check if input is a valid value before conversion
+			if err != nil {
+				fmt.Println("Invalid value. Input a number")
+				break
+			}
 
-		// check if input is a valid value before conversion
-		if err != nil {
-			fmt.Println("Invalid value. Input a number")
-			break
+			f := (9.0 / 5.0 * c) + 32
+			fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, f)
+			fmt.Println("===========================================")
+			
+		case 2: // to fahrenheit
+			fmt.Print("Enter a temperature in Fahrenheit: ")
+			var f float64
+			_, err := fmt.Scan(&f)
+
+			// check if input is a valid value before conversion
+			if err != nil {
+				fmt.Println("Invalid value. Input a number")
+				break
+			}
+
+			c := 5.0 / 9.0 * (f - 32)
+			fmt.Printf("%.2f°F in Celsius: %.2f°C\n", f, c)
+			fmt.Println("===========================================")
+			
+		case 3: // exit converter
+			fmt.Println("Exiting temperature converter. Goodbye...")
+			return
 		}
-
-		f := (9.0 / 5.0 * c) + 32
-		fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, f)
-	case 2: // to fahrenheit
-		fmt.Print("Enter a temperature in Fahrenheit: ")
-		var f float64
-		_, err := fmt.Scan(&f)
-
-		// check if input is a valid value before conversion
-		if err != nil {
-			fmt.Println("Invalid value. Input a number")
-			break
-		}
-
-		c := 5.0 / 9.0 * (f - 32)
-		fmt.Printf("%.2f°F in Celsius: %.2f°C\n", f, c)
-	case 3: // exit converter
-		fmt.Println("Exiting temperature converter. Goodbye...")
-		return
 	}
 }
