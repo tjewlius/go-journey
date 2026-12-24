@@ -53,17 +53,18 @@ func main() {
 				fmt.Println("Failed to read input. Exiting...")
 				return
 			}
-			
+
 			t := strings.TrimSpace(scanner.Text())
 			c, err := strconv.ParseFloat(t, 64)
 
 			// check if input is a valid value before conversion
 			if err != nil {
 				fmt.Println("Invalid value. Input a number")
-				break
+				continue
 			}
 
-			f := (9.0 / 5.0 * c) + 32
+			celsiusToFahrenheit(c)
+
 			fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, f)
 			fmt.Println("===========================================")
 
@@ -74,7 +75,7 @@ func main() {
 				fmt.Println("Failed to read input. Exiting...")
 				return
 			}
-			
+
 			t := strings.TrimSpace(scanner.Text())
 			f, err := strconv.ParseFloat(t, 64)
 
@@ -84,13 +85,24 @@ func main() {
 				break
 			}
 
-			c := 5.0 / 9.0 * (f - 32)
+			fahrenheitToCelsius(f)
+
+			
 			fmt.Printf("%.2f°F in Celsius: %.2f°C\n", f, c)
 			fmt.Println("===========================================")
-
 		case 3: // exit converter
 			fmt.Println("Exiting temperature converter. Goodbye...")
 			return
 		}
 	}
+}
+
+// from celsius
+func celsiusToFahrenheit(c float64) float64 {
+	return (9.0 / 5.0 * c) + 32
+}
+
+// from fahrenheit
+func fahrenheitToCelsius(f float64) float64 {
+	return 5.0 / 9.0 * (f - 32)
 }
