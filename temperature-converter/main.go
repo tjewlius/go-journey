@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 )
 
 func main() {
@@ -24,10 +25,10 @@ func main() {
 			fmt.Println("Failed to read input. Exiting...")
 			return
 		}
-		input := scanner.Text()
+		input := strings.TrimSpace(scanner.Text())
 
 		// convert user choice input from string to integer
-		userChoice, err := strconv.ParseInt(input, 10, 8)
+		userChoice, err := strconv.Atoi(input)
 
 		// check if userChoice is valid after conversion (it is an integer)
 		if err != nil {
@@ -38,14 +39,14 @@ func main() {
 
 		// check if userChoice is within the range 1 - 3
 		if userChoice <= 0 || userChoice > 3 {
-			fmt.Println("Input out of choices range. Valid choices are 1 or 2.")
+			fmt.Println("Input out of choices range. Valid choices are 1, 2 and 3.")
 			fmt.Println("===========================================")
 			continue
 		}
 
 		// run converter if user choice is valid and with in range
 		switch userChoice {
-		case 1: // to celsius
+		case 1: // from celsius
 			fmt.Print("Enter a temperature in Celsius: ")
 
 			if !scanner.Scan() {
@@ -53,20 +54,20 @@ func main() {
 				return
 			}
 			
-			t := scanner.Text()
+			t := strings.TrimSpace(scanner.Text())
 			c, err := strconv.ParseFloat(t, 64)
 
 			// check if input is a valid value before conversion
 			if err != nil {
 				fmt.Println("Invalid value. Input a number")
-				return
+				break
 			}
 
 			f := (9.0 / 5.0 * c) + 32
 			fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, f)
 			fmt.Println("===========================================")
 
-		case 2: // to fahrenheit
+		case 2: // from fahrenheit
 			fmt.Print("Enter a temperature in Fahrenheit: ")
 
 			if !scanner.Scan() {
@@ -74,7 +75,7 @@ func main() {
 				return
 			}
 			
-			t := scanner.Text()
+			t := strings.TrimSpace(scanner.Text())
 			f, err := strconv.ParseFloat(t, 64)
 
 			// check if input is a valid value before conversion
