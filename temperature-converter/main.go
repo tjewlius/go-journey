@@ -63,9 +63,9 @@ func main() {
 				continue
 			}
 
-			celsiusToFahrenheit(c)
+			result := celsiusToFahrenheit(c)
 
-			fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, f)
+			fmt.Printf("%.2f°C in Fahrenheit: %.2f°F\n", c, result)
 			fmt.Println("===========================================")
 
 		case 2: // from fahrenheit
@@ -82,13 +82,12 @@ func main() {
 			// check if input is a valid value before conversion
 			if err != nil {
 				fmt.Println("Invalid value. Input a number")
-				break
+				continue
 			}
 
-			fahrenheitToCelsius(f)
+			result := fahrenheitToCelsius(f)
 
-			
-			fmt.Printf("%.2f°F in Celsius: %.2f°C\n", f, c)
+			fmt.Printf("%.2f°F in Celsius: %.2f°C\n", f, result)
 			fmt.Println("===========================================")
 		case 3: // exit converter
 			fmt.Println("Exiting temperature converter. Goodbye...")
